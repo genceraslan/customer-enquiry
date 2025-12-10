@@ -2,470 +2,298 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Customer Enquiry Inbox</title>
+
   <style>
     :root{
-      --bg: #0b1220;
-      --panel: rgba(255,255,255,.06);
-      --panel2: rgba(255,255,255,.09);
-      --stroke: rgba(255,255,255,.12);
-      --text: rgba(255,255,255,.92);
-      --muted: rgba(255,255,255,.68);
-      --muted2: rgba(255,255,255,.52);
-      --shadow: 0 10px 30px rgba(0,0,0,.35);
-      --radius: 18px;
-      --ok: #34d399;
-      --bad: #fb7185;
-      --warn: #fbbf24;
-      --accent: #60a5fa;
-      --accent2: #a78bfa;
-      --chip: rgba(255,255,255,.10);
-      --chipStroke: rgba(255,255,255,.14);
-      --focus: rgba(96,165,250,.55);
-      --font: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      --bg:#0b1220;
+      --panel:rgba(255,255,255,.06);
+      --panel2:rgba(255,255,255,.09);
+      --stroke:rgba(255,255,255,.12);
+      --text:rgba(255,255,255,.92);
+      --muted:rgba(255,255,255,.68);
+      --muted2:rgba(255,255,255,.52);
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+      --radius:18px;
+      --ok:#34d399;
+      --bad:#fb7185;
+      --warn:#fbbf24;
+      --accent:#60a5fa;
+      --accent2:#a78bfa;
+      --chip:rgba(255,255,255,.10);
+      --chipStroke:rgba(255,255,255,.14);
+      --font:ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji","Segoe UI Emoji";
     }
-
-    *{ box-sizing: border-box; }
-    html, body{ height: 100%; }
+    *{box-sizing:border-box}
+    html,body{height:100%}
     body{
-      margin: 0;
-      font-family: var(--font);
-      color: var(--text);
+      margin:0;
+      font-family:var(--font);
+      color:var(--text);
       background:
         radial-gradient(1000px 550px at 10% 10%, rgba(96,165,250,.22), transparent 55%),
         radial-gradient(900px 520px at 90% 5%, rgba(167,139,250,.22), transparent 55%),
         radial-gradient(900px 600px at 50% 100%, rgba(52,211,153,.15), transparent 55%),
         linear-gradient(180deg, #070b14, var(--bg));
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
     }
-
-    a{ color: inherit; text-decoration: none; }
-    .wrap{
-      width: min(1080px, calc(100% - 32px));
-      margin: 26px auto 40px;
-    }
-
+    .wrap{width:min(1080px, calc(100% - 32px)); margin:26px auto 40px}
     header{
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 16px;
-      align-items: center;
-      margin-bottom: 18px;
+      display:grid;
+      grid-template-columns:1fr auto;
+      gap:16px;
+      align-items:center;
+      margin-bottom:18px;
     }
-
-    .brand{
-      display: flex;
-      gap: 12px;
-      align-items: center;
-      min-width: 0;
-    }
-
+    .brand{display:flex; gap:12px; align-items:center; min-width:0}
     .logo{
-      width: 40px; height: 40px; border-radius: 14px;
-      background: linear-gradient(135deg, rgba(96,165,250,.9), rgba(167,139,250,.9));
-      box-shadow: 0 8px 22px rgba(96,165,250,.18);
-      border: 1px solid rgba(255,255,255,.18);
-      flex: 0 0 auto;
+      width:40px; height:40px; border-radius:14px;
+      background:linear-gradient(135deg, rgba(96,165,250,.9), rgba(167,139,250,.9));
+      box-shadow:0 8px 22px rgba(96,165,250,.18);
+      border:1px solid rgba(255,255,255,.18);
+      flex:0 0 auto;
     }
-
-    .titleBox{ min-width: 0; }
     h1{
-      margin: 0;
-      font-size: clamp(18px, 2.2vw, 22px);
-      letter-spacing: .2px;
-      line-height: 1.15;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      margin:0;
+      font-size:clamp(18px, 2.2vw, 22px);
+      letter-spacing:.2px;
+      line-height:1.15;
+      white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
     }
-    .subtitle{
-      margin: 6px 0 0;
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.35;
-    }
+    .subtitle{margin:6px 0 0; color:var(--muted); font-size:13px; line-height:1.35}
 
     .toggle{
-      display: inline-flex;
-      padding: 6px;
-      border-radius: 999px;
-      background: rgba(255,255,255,.06);
-      border: 1px solid var(--stroke);
-      box-shadow: 0 10px 30px rgba(0,0,0,.20);
-      gap: 6px;
-      flex-wrap: wrap;
-      justify-content: flex-end;
+      display:inline-flex;
+      padding:6px;
+      border-radius:999px;
+      background:rgba(255,255,255,.06);
+      border:1px solid var(--stroke);
+      box-shadow:0 10px 30px rgba(0,0,0,.20);
+      gap:6px;
+      flex-wrap:wrap;
+      justify-content:flex-end;
     }
     .tbtn{
-      appearance: none;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--muted);
-      padding: 10px 14px;
-      border-radius: 999px;
-      font-weight: 650;
-      font-size: 13px;
-      cursor: pointer;
-      transition: transform .15s ease, background .15s ease, color .15s ease, border-color .15s ease;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      user-select: none;
+      appearance:none;
+      border:1px solid transparent;
+      background:transparent;
+      color:var(--muted);
+      padding:10px 14px;
+      border-radius:999px;
+      font-weight:650;
+      font-size:13px;
+      cursor:pointer;
+      transition:transform .15s ease, background .15s ease, color .15s ease, border-color .15s ease;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      user-select:none;
     }
-    .tbtn:hover{ transform: translateY(-1px); color: var(--text); }
+    .tbtn:hover{transform:translateY(-1px); color:var(--text)}
     .tbtn.active{
-      color: var(--text);
-      background: rgba(255,255,255,.10);
-      border-color: rgba(255,255,255,.16);
+      color:var(--text);
+      background:rgba(255,255,255,.10);
+      border-color:rgba(255,255,255,.16);
     }
 
-    main{
-      display: grid;
-      grid-template-columns: 1.1fr .9fr;
-      gap: 16px;
-      align-items: start;
-    }
-
+    main{display:grid; grid-template-columns:1.1fr .9fr; gap:16px; align-items:start}
     .panel{
-      background: var(--panel);
-      border: 1px solid var(--stroke);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      overflow: hidden;
-      backdrop-filter: blur(14px);
+      background:var(--panel);
+      border:1px solid var(--stroke);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+      backdrop-filter:blur(14px);
     }
-
     .panelHead{
-      padding: 16px 16px 12px;
-      border-bottom: 1px solid rgba(255,255,255,.10);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      padding:16px 16px 12px;
+      border-bottom:1px solid rgba(255,255,255,.10);
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
     }
+    .panelHead h2{margin:0; font-size:15px; letter-spacing:.2px}
+    .panelHead .hint{color:var(--muted); font-size:12px; line-height:1.3; text-align:right}
+    .panelBody{padding:16px}
 
-    .panelHead h2{
-      margin: 0;
-      font-size: 15px;
-      letter-spacing: .2px;
-    }
-    .panelHead .hint{
-      color: var(--muted);
-      font-size: 12px;
-      line-height: 1.3;
-      text-align: right;
-    }
-
-    .panelBody{ padding: 16px; }
-    .grid{
-      display: grid;
-      gap: 12px;
-    }
-
-    label{
-      display: grid;
-      gap: 6px;
-      font-size: 12px;
-      color: var(--muted);
-    }
-
+    .grid{display:grid; gap:12px}
+    label{display:grid; gap:6px; font-size:12px; color:var(--muted)}
     input, textarea{
-      width: 100%;
-      padding: 12px 12px;
-      border-radius: 14px;
-      border: 1px solid rgba(255,255,255,.12);
-      outline: none;
-      background: rgba(0,0,0,.18);
-      color: var(--text);
-      font-size: 14px;
-      transition: box-shadow .15s ease, border-color .15s ease, transform .08s ease;
+      width:100%;
+      padding:12px 12px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.12);
+      outline:none;
+      background:rgba(0,0,0,.18);
+      color:var(--text);
+      font-size:14px;
+      transition:box-shadow .15s ease, border-color .15s ease;
     }
-    textarea{ min-height: 120px; resize: vertical; }
-
+    textarea{min-height:120px; resize:vertical}
     input:focus, textarea:focus{
-      border-color: rgba(96,165,250,.55);
-      box-shadow: 0 0 0 4px rgba(96,165,250,.22);
+      border-color:rgba(96,165,250,.55);
+      box-shadow:0 0 0 4px rgba(96,165,250,.22);
     }
 
-    .row{
-      display: flex;
-      gap: 10px;
-      align-items: center;
-      flex-wrap: wrap;
-      justify-content: space-between;
-    }
+    .row{display:flex; gap:10px; align-items:center; flex-wrap:wrap; justify-content:space-between}
 
     .btn{
-      appearance: none;
-      border: 1px solid rgba(255,255,255,.14);
-      background: rgba(255,255,255,.08);
-      color: var(--text);
-      padding: 10px 12px;
-      border-radius: 14px;
-      cursor: pointer;
-      font-weight: 680;
-      font-size: 13px;
-      transition: transform .15s ease, background .15s ease, border-color .15s ease;
-      display: inline-flex;
-      gap: 8px;
-      align-items: center;
-      user-select: none;
+      appearance:none;
+      border:1px solid rgba(255,255,255,.14);
+      background:rgba(255,255,255,.08);
+      color:var(--text);
+      padding:10px 12px;
+      border-radius:14px;
+      cursor:pointer;
+      font-weight:680;
+      font-size:13px;
+      transition:transform .15s ease, background .15s ease, border-color .15s ease;
+      display:inline-flex; gap:8px; align-items:center;
+      user-select:none;
     }
-    .btn:hover{ transform: translateY(-1px); background: rgba(255,255,255,.10); }
-    .btn:active{ transform: translateY(0px); }
+    .btn:hover{transform:translateY(-1px); background:rgba(255,255,255,.10)}
+    .btn:active{transform:translateY(0px)}
     .btn.primary{
-      background: linear-gradient(135deg, rgba(96,165,250,.85), rgba(167,139,250,.85));
-      border-color: rgba(255,255,255,.18);
-      box-shadow: 0 10px 28px rgba(96,165,250,.18);
+      background:linear-gradient(135deg, rgba(96,165,250,.85), rgba(167,139,250,.85));
+      border-color:rgba(255,255,255,.18);
+      box-shadow:0 10px 28px rgba(96,165,250,.18);
     }
-    .btn.danger{
-      background: rgba(251,113,133,.12);
-      border-color: rgba(251,113,133,.28);
-    }
-    .btn.ghost{
-      background: transparent;
-      border-color: rgba(255,255,255,.14);
-      color: var(--muted);
-    }
+    .btn.danger{background:rgba(251,113,133,.12); border-color:rgba(251,113,133,.28)}
+    .btn.ghost{background:transparent; border-color:rgba(255,255,255,.14); color:var(--muted)}
+    .btn[disabled]{opacity:.5; cursor:not-allowed; transform:none !important}
 
-    .statusLine{
-      margin-top: 10px;
-      font-size: 13px;
-      line-height: 1.35;
-      min-height: 18px;
-    }
-    .statusLine.ok{ color: var(--ok); }
-    .statusLine.bad{ color: var(--bad); }
-    .statusLine.muted{ color: var(--muted); }
+    .statusLine{margin-top:10px; font-size:13px; line-height:1.35; min-height:18px}
+    .statusLine.ok{color:var(--ok)}
+    .statusLine.bad{color:var(--bad)}
+    .statusLine.muted{color:var(--muted)}
 
-    .rightPanel{
-      display: grid;
-      gap: 16px;
-      position: sticky;
-      top: 16px;
-      align-self: start;
-    }
+    .rightPanel{display:grid; gap:16px; position:sticky; top:16px; align-self:start}
+    .mini{padding:16px}
+    .mini h3{margin:0 0 10px; font-size:14px; letter-spacing:.2px}
+    .mini p{margin:0; color:var(--muted); font-size:13px; line-height:1.45}
 
-    .mini{
-      padding: 16px;
-    }
-    .mini h3{
-      margin: 0 0 10px;
-      font-size: 14px;
-      letter-spacing: .2px;
-    }
-    .mini p{
-      margin: 0;
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.45;
-    }
-
-    /* Staff list */
-    .toolbar{
-      display: flex;
-      gap: 10px;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-    .toolbar input{
-      flex: 1 1 240px;
-      min-width: 200px;
-    }
-    .chips{
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .toolbar{display:flex; gap:10px; align-items:center; flex-wrap:wrap}
+    .toolbar input{flex:1 1 240px; min-width:200px}
+    .chips{display:flex; gap:8px; flex-wrap:wrap}
     .chip{
-      padding: 8px 10px;
-      border-radius: 999px;
-      border: 1px solid var(--chipStroke);
-      background: var(--chip);
-      color: var(--muted);
-      font-size: 12px;
-      cursor: pointer;
-      user-select: none;
-      transition: transform .15s ease, background .15s ease, color .15s ease;
+      padding:8px 10px;
+      border-radius:999px;
+      border:1px solid var(--chipStroke);
+      background:var(--chip);
+      color:var(--muted);
+      font-size:12px;
+      cursor:pointer;
+      user-select:none;
+      transition:transform .15s ease, background .15s ease, color .15s ease;
     }
-    .chip:hover{ transform: translateY(-1px); color: var(--text); }
-    .chip.active{
-      color: var(--text);
-      background: rgba(255,255,255,.12);
-    }
+    .chip:hover{transform:translateY(-1px); color:var(--text)}
+    .chip.active{color:var(--text); background:rgba(255,255,255,.12)}
 
-    .list{
-      display: grid;
-      gap: 12px;
-      margin-top: 12px;
-    }
+    .list{display:grid; gap:12px; margin-top:12px}
     .item{
-      padding: 14px;
-      border-radius: 16px;
-      border: 1px solid rgba(255,255,255,.12);
-      background: rgba(0,0,0,.14);
+      padding:14px;
+      border-radius:16px;
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(0,0,0,.14);
     }
     .itemTop{
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:10px;
+      flex-wrap:wrap;
     }
-    .who{
-      display: grid;
-      gap: 4px;
-      min-width: 0;
-    }
-    .who strong{
-      font-size: 14px;
-      letter-spacing: .2px;
-    }
-    .who .mail{
-      color: var(--muted);
-      font-size: 12px;
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      flex-wrap: wrap;
-    }
+    .who{display:grid; gap:4px; min-width:0}
+    .who strong{font-size:14px; letter-spacing:.2px}
+    .who .mail{color:var(--muted); font-size:12px; display:flex; gap:8px; align-items:center; flex-wrap:wrap}
     .copy{
-      color: var(--muted2);
-      font-size: 12px;
-      border: 1px solid rgba(255,255,255,.14);
-      padding: 6px 9px;
-      border-radius: 999px;
-      background: rgba(255,255,255,.06);
-      cursor: pointer;
-      user-select: none;
+      color:var(--muted2);
+      font-size:12px;
+      border:1px solid rgba(255,255,255,.14);
+      padding:6px 9px;
+      border-radius:999px;
+      background:rgba(255,255,255,.06);
+      cursor:pointer;
+      user-select:none;
     }
-    .copy:hover{ color: var(--text); }
+    .copy:hover{color:var(--text)}
 
     .pill{
-      padding: 6px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 750;
-      border: 1px solid rgba(255,255,255,.14);
-      background: rgba(255,255,255,.08);
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
+      padding:6px 10px;
+      border-radius:999px;
+      font-size:12px;
+      font-weight:750;
+      border:1px solid rgba(255,255,255,.14);
+      background:rgba(255,255,255,.08);
+      display:inline-flex; align-items:center; gap:8px;
     }
-    .pill.new{ border-color: rgba(96,165,250,.35); background: rgba(96,165,250,.10); }
-    .pill.contacted{ border-color: rgba(52,211,153,.35); background: rgba(52,211,153,.10); }
-    .pill.closed{ border-color: rgba(251,191,36,.35); background: rgba(251,191,36,.10); }
+    .pill.new{border-color:rgba(96,165,250,.35); background:rgba(96,165,250,.10)}
+    .pill.contacted{border-color:rgba(52,211,153,.35); background:rgba(52,211,153,.10)}
+    .pill.closed{border-color:rgba(251,191,36,.35); background:rgba(251,191,36,.10)}
 
-    .msg{
-      margin: 10px 0 0;
-      color: rgba(255,255,255,.85);
-      font-size: 13px;
-      line-height: 1.45;
-      white-space: pre-wrap;
-      word-break: break-word;
-    }
-
+    .msg{margin:10px 0 0; color:rgba(255,255,255,.85); font-size:13px; line-height:1.45; white-space:pre-wrap; word-break:break-word}
     .meta{
-      margin-top: 10px;
-      color: var(--muted2);
-      font-size: 12px;
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
+      margin-top:10px;
+      color:var(--muted2);
+      font-size:12px;
+      display:flex; gap:10px; flex-wrap:wrap;
+      align-items:center; justify-content:space-between;
     }
 
-    .replyBox{
-      margin-top: 12px;
-      display: grid;
-      gap: 10px;
-    }
-    .replyBox textarea{
-      min-height: 90px;
-    }
-    .actions{
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-    }
-
-    .flag{
-      margin-top: 10px;
-      font-size: 12px;
-      line-height: 1.35;
-      color: var(--muted);
-      display: grid;
-      gap: 4px;
-    }
-    .flag strong{ color: var(--text); font-weight: 750; }
+    .replyBox{margin-top:12px; display:grid; gap:10px}
+    .replyBox textarea{min-height:90px}
+    .actions{display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end}
+    .flag{margin-top:10px; font-size:12px; line-height:1.35; color:var(--muted); display:grid; gap:4px}
+    .flag strong{color:var(--text); font-weight:750}
 
     /* Modal */
     .modalBack{
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,.55);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-      z-index: 50;
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,.55);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding:18px;
+      z-index:9999;
     }
     .modal{
-      width: min(520px, 100%);
-      border-radius: 18px;
-      border: 1px solid rgba(255,255,255,.14);
-      background: rgba(10,16,30,.88);
-      box-shadow: 0 20px 60px rgba(0,0,0,.55);
-      backdrop-filter: blur(16px);
-      overflow: hidden;
+      width:min(520px, 100%);
+      border-radius:18px;
+      border:1px solid rgba(255,255,255,.14);
+      background:rgba(10,16,30,.88);
+      box-shadow:0 20px 60px rgba(0,0,0,.55);
+      backdrop-filter:blur(16px);
+      overflow:hidden;
     }
     .modalHead{
-      padding: 16px;
-      border-bottom: 1px solid rgba(255,255,255,.10);
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      align-items: center;
+      padding:16px;
+      border-bottom:1px solid rgba(255,255,255,.10);
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      align-items:center;
     }
-    .modalHead h3{
-      margin: 0;
-      font-size: 14px;
-      letter-spacing: .2px;
-    }
-    .modalBody{ padding: 16px; display: grid; gap: 12px; }
+    .modalHead h3{margin:0; font-size:14px; letter-spacing:.2px}
+    .modalBody{padding:16px; display:grid; gap:12px}
     .modalNote{
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.45;
-      border: 1px dashed rgba(255,255,255,.18);
-      border-radius: 14px;
-      padding: 10px 12px;
-      background: rgba(255,255,255,.04);
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.45;
+      border:1px dashed rgba(255,255,255,.18);
+      border-radius:14px;
+      padding:10px 12px;
+      background:rgba(255,255,255,.04);
     }
-    .modalActions{
-      display: flex;
-      justify-content: flex-end;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
+    .modalActions{display:flex; justify-content:flex-end; gap:10px; flex-wrap:wrap}
 
-    .footerNote{
-      margin-top: 18px;
-      color: var(--muted2);
-      font-size: 12px;
-      line-height: 1.4;
-      text-align: center;
-    }
+    .footerNote{margin-top:18px; color:var(--muted2); font-size:12px; line-height:1.4; text-align:center}
 
     @media (max-width: 900px){
-      main{ grid-template-columns: 1fr; }
-      .rightPanel{ position: static; }
-      header{ grid-template-columns: 1fr; }
-      .toggle{ justify-content: flex-start; }
+      main{grid-template-columns:1fr}
+      .rightPanel{position:static}
+      header{grid-template-columns:1fr}
+      .toggle{justify-content:flex-start}
     }
   </style>
 </head>
@@ -475,21 +303,20 @@
     <header>
       <div class="brand">
         <div class="logo" aria-hidden="true"></div>
-        <div class="titleBox">
+        <div>
           <h1>Customer Enquiry Inbox</h1>
           <p class="subtitle">Single-page app (HTML + CSS + JS). Customer form + staff inbox with Firestore.</p>
         </div>
       </div>
 
       <div class="toggle" role="tablist" aria-label="View toggle">
-        <button class="tbtn active" id="btnCustomer" role="tab" aria-selected="true">Customer Enquiry Form</button>
-        <button class="tbtn" id="btnStaff" role="tab" aria-selected="false">Staff View</button>
+        <button class="tbtn active" id="btnCustomer" type="button" role="tab" aria-selected="true">Customer Enquiry Form</button>
+        <button class="tbtn" id="btnStaff" type="button" role="tab" aria-selected="false">Staff View</button>
       </div>
     </header>
 
     <main>
-      <!-- LEFT: MAIN VIEW -->
-      <section class="panel" id="mainPanel">
+      <section class="panel">
         <div class="panelHead">
           <h2 id="panelTitle">Customer Enquiry Form</h2>
           <div class="hint" id="panelHint">Public page — anyone can submit an enquiry.</div>
@@ -515,7 +342,7 @@
               </label>
 
               <div class="row">
-                <button class="btn primary" type="submit">Submit enquiry</button>
+                <button class="btn primary" id="submitBtn" type="submit">Submit enquiry</button>
                 <span class="statusLine muted" id="formStatus"></span>
               </div>
 
@@ -541,7 +368,6 @@
         </div>
       </section>
 
-      <!-- RIGHT: INFO -->
       <aside class="rightPanel">
         <section class="panel mini">
           <h3>How it works</h3>
@@ -553,21 +379,20 @@
         </section>
 
         <section class="panel mini">
-          <h3>Notes</h3>
+          <h3>Note</h3>
           <p>
-            “Send reply” stores the reply text in Firestore (demo staff communication).
-            It does not send real emails.
+            “Send reply” stores the reply text in Firestore (demo). It does not send real emails.
           </p>
         </section>
       </aside>
     </main>
 
     <div class="footerNote">
-      Tip: Paste your Firebase web app config into the <strong>firebaseConfig</strong> object in the script below.
+      Staff view is password protected for the demo.
     </div>
   </div>
 
-  <!-- STAFF PASSWORD MODAL -->
+  <!-- PASSWORD MODAL -->
   <div class="modalBack" id="modalBack" aria-hidden="true">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <div class="modalHead">
@@ -594,57 +419,26 @@
     </div>
   </div>
 
-  <script type="module">
-    /******************************************************************
-     * 1) Firebase imports (CDN)
-     * If you ever get import issues, you can pin a specific version.
-     ******************************************************************/
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
-    import {
-      getFirestore,
-      collection,
-      addDoc,
-      serverTimestamp,
-      query,
-      orderBy,
-      onSnapshot,
-      doc,
-      updateDoc
-    } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+  <!-- Firebase (Compat) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-firestore-compat.js"></script>
 
-    /******************************************************************
-     * 2) Paste your Firebase config here
-     ******************************************************************/
-    // Import the functions you need from the SDKs you need
-import { initializeApp } from "firebase/app";
-// TODO: Add SDKs for Firebase products that you want to use
-// https://firebase.google.com/docs/web/setup#available-libraries
+  <script>
+    /************************************************************
+     * Firebase config (you provided this) ✅
+     ************************************************************/
+    const firebaseConfig = {
+      apiKey: "AIzaSyCVeXEbIGwIJqCrk21cnNyjMdFsVfb9DR4",
+      authDomain: "customer-enquery.firebaseapp.com",
+      projectId: "customer-enquery",
+      storageBucket: "customer-enquery.firebasestorage.app",
+      messagingSenderId: "883959846244",
+      appId: "1:883959846244:web:8c4f27577f2de5b4d21671"
+    };
 
-// Your web app's Firebase configuration
-const firebaseConfig = {
-  apiKey: "AIzaSyCVeXEbIGwIJqCrk21cnNyjMdFsVfb9DR4",
-  authDomain: "customer-enquery.firebaseapp.com",
-  projectId: "customer-enquery",
-  storageBucket: "customer-enquery.firebasestorage.app",
-  messagingSenderId: "883959846244",
-  appId: "1:883959846244:web:8c4f27577f2de5b4d21671"
-};
-
-// Initialize Firebase
-const app = initializeApp(firebaseConfig);
-
-    // Basic guard: show a friendly error if config is missing
-    const isConfigMissing = !firebaseConfig || !firebaseConfig.projectId;
-
-    let db = null;
-    if (!isConfigMissing) {
-      const app = initializeApp(firebaseConfig);
-      db = getFirestore(app);
-    }
-
-    /******************************************************************
-     * 3) Elements
-     ******************************************************************/
+    /************************************************************
+     * UI elements
+     ************************************************************/
     const btnCustomer = document.getElementById("btnCustomer");
     const btnStaff = document.getElementById("btnStaff");
     const panelTitle = document.getElementById("panelTitle");
@@ -654,13 +448,13 @@ const app = initializeApp(firebaseConfig);
     const staffView = document.getElementById("staffView");
 
     const enquiryForm = document.getElementById("enquiryForm");
+    const submitBtn = document.getElementById("submitBtn");
     const formStatus = document.getElementById("formStatus");
     const formResult = document.getElementById("formResult");
 
     const searchEl = document.getElementById("search");
     const staffStatus = document.getElementById("staffStatus");
     const listEl = document.getElementById("list");
-
     const chips = Array.from(document.querySelectorAll(".chip"));
 
     // Modal
@@ -671,15 +465,11 @@ const app = initializeApp(firebaseConfig);
     const staffPasswordInput = document.getElementById("staffPassword");
     const modalStatus = document.getElementById("modalStatus");
 
-    /******************************************************************
-     * 4) View state
-     ******************************************************************/
     const STAFF_PASSWORD = "0000";
     let staffUnlocked = sessionStorage.getItem("staffUnlocked") === "true";
 
-    function setActiveView(view) {
+    function setActiveView(view){
       const isStaff = view === "staff";
-
       customerView.hidden = isStaff;
       staffView.hidden = !isStaff;
 
@@ -694,7 +484,7 @@ const app = initializeApp(firebaseConfig);
         : "Public page — anyone can submit an enquiry.";
     }
 
-    function openModal() {
+    function openModal(){
       modalStatus.textContent = "";
       modalStatus.className = "statusLine";
       staffPasswordInput.value = "";
@@ -702,32 +492,26 @@ const app = initializeApp(firebaseConfig);
       modalBack.setAttribute("aria-hidden", "false");
       setTimeout(() => staffPasswordInput.focus(), 50);
     }
-    function closeModal() {
+    function closeModal(){
       modalBack.style.display = "none";
       modalBack.setAttribute("aria-hidden", "true");
     }
 
     btnCustomer.addEventListener("click", () => setActiveView("customer"));
-
     btnStaff.addEventListener("click", () => {
-      if (staffUnlocked) {
-        setActiveView("staff");
-      } else {
-        openModal();
-      }
+      if (staffUnlocked) setActiveView("staff");
+      else openModal();
     });
 
     modalClose.addEventListener("click", closeModal);
     modalCancel.addEventListener("click", closeModal);
-    modalBack.addEventListener("click", (e) => {
-      if (e.target === modalBack) closeModal();
-    });
+    modalBack.addEventListener("click", (e) => { if (e.target === modalBack) closeModal(); });
 
     modalEnter.addEventListener("click", () => {
       const val = staffPasswordInput.value.trim();
-      if (val === STAFF_PASSWORD) {
+      if (val === STAFF_PASSWORD){
         staffUnlocked = true;
-        sessionStorage.setItem("staffUnlocked", "true");
+        sessionStorage.setItem("staffUnlocked","true");
         closeModal();
         setActiveView("staff");
       } else {
@@ -742,24 +526,66 @@ const app = initializeApp(firebaseConfig);
       if (e.key === "Escape") closeModal();
     });
 
-    // Default view
     setActiveView("customer");
 
-    /******************************************************************
-     * 5) Customer form -> Firestore
-     ******************************************************************/
-    function setFormResult(type, text) {
+    /************************************************************
+     * Firebase init (compat)
+     ************************************************************/
+    let db = null;
+    try {
+      firebase.initializeApp(firebaseConfig);
+      db = firebase.firestore();
+    } catch (err) {
+      // If Firebase fails, we still keep UI usable and show errors on actions.
+      console.error("Firebase init error:", err);
+    }
+
+    /************************************************************
+     * Helpers
+     ************************************************************/
+    function escapeHtml(s){
+      return String(s ?? "")
+        .replaceAll("&","&amp;")
+        .replaceAll("<","&lt;")
+        .replaceAll(">","&gt;")
+        .replaceAll('"',"&quot;")
+        .replaceAll("'","&#039;");
+    }
+
+    function setFormResult(type, text){
       formResult.textContent = text || "";
       formResult.className = "statusLine " + (type || "");
     }
 
+    function fmtTime(ts){
+      try{
+        if (!ts) return "";
+        // compat Timestamp
+        const d = ts.toDate ? ts.toDate() : null;
+        if (!d) return "";
+        return new Intl.DateTimeFormat(undefined, {
+          year:"numeric", month:"short", day:"2-digit",
+          hour:"2-digit", minute:"2-digit"
+        }).format(d);
+      } catch { return ""; }
+    }
+
+    function pillClass(status){
+      if (status === "Contacted") return "pill contacted";
+      if (status === "Closed") return "pill closed";
+      return "pill new";
+    }
+
+    /************************************************************
+     * Customer form -> Firestore
+     ************************************************************/
     enquiryForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       setFormResult("", "");
       formStatus.textContent = "";
 
-      if (isConfigMissing || !db) {
-        setFormResult("bad", "Firebase is not configured. Please paste your firebaseConfig (projectId missing).");
+      if (!db){
+        setFormResult("bad", "Firebase is not available. Please check console and Firestore setup.");
         return;
       }
 
@@ -768,23 +594,23 @@ const app = initializeApp(firebaseConfig);
       const email = (data.email || "").trim();
       const message = (data.message || "").trim();
 
-      // simple validation
       if (name.length < 2) return setFormResult("bad", "Name is too short.");
       if (!email.includes("@")) return setFormResult("bad", "Please enter a valid email address.");
       if (message.length < 5) return setFormResult("bad", "Message is too short.");
 
       try {
+        submitBtn.disabled = true;
         formStatus.textContent = "Submitting…";
         formStatus.className = "statusLine muted";
 
-        await addDoc(collection(db, "enquiries"), {
+        await db.collection("enquiries").add({
           name,
           email,
           message,
           status: "New",
           replyMessage: "",
-          createdAt: serverTimestamp(),
-          updatedAt: serverTimestamp(),
+          createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
           contactedAt: null,
           closedAt: null
         });
@@ -794,66 +620,35 @@ const app = initializeApp(firebaseConfig);
         setFormResult("ok", "Your enquiry has been submitted successfully.");
       } catch (err) {
         formStatus.textContent = "";
-        const msg = (err && err.message) ? err.message : "Unknown error";
-        setFormResult("bad", "Submission failed: " + msg);
+        setFormResult("bad", "Submission failed: " + (err?.message || "Unknown error"));
+      } finally {
+        submitBtn.disabled = false;
       }
     });
 
-    /******************************************************************
-     * 6) Staff inbox (live list)
-     ******************************************************************/
+    /************************************************************
+     * Staff Inbox (live)
+     ************************************************************/
     let allEnquiries = [];
     let activeFilter = "ALL";
 
-    function fmtTime(ts) {
-      try {
-        if (!ts) return "";
-        // Firestore Timestamp -> Date
-        const d = ts.toDate ? ts.toDate() : (ts instanceof Date ? ts : null);
-        if (!d) return "";
-        return new Intl.DateTimeFormat(undefined, {
-          year: "numeric", month: "short", day: "2-digit",
-          hour: "2-digit", minute: "2-digit"
-        }).format(d);
-      } catch {
-        return "";
-      }
-    }
-
-    function escapeHtml(s) {
-      return String(s ?? "")
-        .replaceAll("&","&amp;")
-        .replaceAll("<","&lt;")
-        .replaceAll(">","&gt;")
-        .replaceAll('"',"&quot;")
-        .replaceAll("'","&#039;");
-    }
-
-    function pillClass(status) {
-      if (status === "Contacted") return "pill contacted";
-      if (status === "Closed") return "pill closed";
-      return "pill new";
-    }
-
-    function applyFilters() {
+    function applyFilters(){
       const term = (searchEl?.value || "").toLowerCase().trim();
-
       return allEnquiries.filter(x => {
         const matchesFilter = activeFilter === "ALL" ? true : (x.status === activeFilter);
         if (!matchesFilter) return false;
 
-        const hay = [
-          x.name, x.email, x.message, x.status, x.replyMessage
-        ].map(v => (v || "").toString().toLowerCase()).join(" | ");
+        const hay = [x.name, x.email, x.message, x.status, x.replyMessage]
+          .map(v => (v || "").toString().toLowerCase())
+          .join(" | ");
 
         return hay.includes(term);
       });
     }
 
-    function renderList() {
+    function renderList(){
       const items = applyFilters();
-
-      if (items.length === 0) {
+      if (!items.length){
         listEl.innerHTML = `<div class="item"><div class="statusLine muted">No enquiries found.</div></div>`;
         return;
       }
@@ -861,9 +656,11 @@ const app = initializeApp(firebaseConfig);
       listEl.innerHTML = items.map(x => {
         const created = fmtTime(x.createdAt);
         const updated = fmtTime(x.updatedAt);
+
         const contactedInfo = x.status === "Contacted"
-          ? `<div class="flag"><strong>Contacted</strong><span>Reply has been recorded${x.contactedAt ? " ("+escapeHtml(fmtTime(x.contactedAt))+")" : ""}.</span></div>`
+          ? `<div class="flag"><strong>Contacted</strong><span>A reply has been recorded${x.contactedAt ? " ("+escapeHtml(fmtTime(x.contactedAt))+")" : ""}.</span></div>`
           : "";
+
         const closedInfo = x.status === "Closed"
           ? `<div class="flag"><strong>Closed</strong><span>This enquiry has been closed${x.closedAt ? " ("+escapeHtml(fmtTime(x.closedAt))+")" : ""}.</span></div>`
           : "";
@@ -872,7 +669,6 @@ const app = initializeApp(firebaseConfig);
           ? `<div class="flag"><strong>Last reply</strong><span>${escapeHtml(x.replyMessage)}</span></div>`
           : "";
 
-        // Reply is disabled if closed
         const replyDisabled = x.status === "Closed" ? "disabled" : "";
 
         return `
@@ -902,7 +698,7 @@ const app = initializeApp(firebaseConfig);
             <div class="replyBox">
               <label>
                 Reply message (recorded in Firestore)
-                <textarea ${replyDisabled} data-reply placeholder="${x.status === "Closed" ? "This enquiry is closed." : "Type your reply..."}">${x.status === "Closed" ? "" : ""}</textarea>
+                <textarea ${replyDisabled} data-reply placeholder="${x.status === "Closed" ? "This enquiry is closed." : "Type your reply..."}"></textarea>
               </label>
 
               <div class="actions">
@@ -917,7 +713,6 @@ const app = initializeApp(firebaseConfig);
       }).join("");
     }
 
-    // Filter chips
     chips.forEach(ch => {
       ch.addEventListener("click", () => {
         chips.forEach(c => c.classList.remove("active"));
@@ -927,33 +722,25 @@ const app = initializeApp(firebaseConfig);
       });
     });
 
-    // Search
     searchEl?.addEventListener("input", renderList);
 
-    // List interactions (copy / reply / close)
     listEl.addEventListener("click", async (e) => {
-      const target = e.target;
-
-      // Copy email
-      const copyEl = target.closest("[data-copy]");
-      if (copyEl) {
+      const copyEl = e.target.closest("[data-copy]");
+      if (copyEl){
         const email = copyEl.getAttribute("data-copy") || "";
-        try {
+        try{
           await navigator.clipboard.writeText(email);
           copyEl.textContent = "Copied";
           setTimeout(() => copyEl.textContent = "Copy", 900);
-        } catch {
-          // ignore
-        }
+        } catch {}
         return;
       }
 
-      // Actions
-      const btn = target.closest("button[data-action]");
+      const btn = e.target.closest("button[data-action]");
       if (!btn) return;
 
-      if (isConfigMissing || !db) {
-        alert("Firebase is not configured. Please paste your firebaseConfig.");
+      if (!db){
+        alert("Firebase is not available. Check console and Firestore setup.");
         return;
       }
 
@@ -963,78 +750,71 @@ const app = initializeApp(firebaseConfig);
 
       const statusLine = itemEl.querySelector("[data-itemstatus]");
       const action = btn.getAttribute("data-action");
-
       const setItemStatus = (type, text) => {
         statusLine.textContent = text || "";
         statusLine.className = "statusLine " + (type || "");
       };
 
-      try {
+      try{
         setItemStatus("muted", "Working…");
 
-        if (action === "reply") {
+        if (action === "reply"){
           const replyTa = itemEl.querySelector("textarea[data-reply]");
           const replyText = (replyTa?.value || "").trim();
-
-          if (replyText.length < 2) {
+          if (replyText.length < 2){
             setItemStatus("bad", "Reply message is too short.");
             return;
           }
 
-          await updateDoc(doc(db, "enquiries", id), {
+          await db.collection("enquiries").doc(id).update({
             status: "Contacted",
             replyMessage: replyText,
-            contactedAt: serverTimestamp(),
-            updatedAt: serverTimestamp()
+            contactedAt: firebase.firestore.FieldValue.serverTimestamp(),
+            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
           });
 
           setItemStatus("ok", "Reply recorded. Status set to Contacted.");
+          // Optional: clear textarea after reply
+          replyTa.value = "";
         }
 
-        if (action === "close") {
-          await updateDoc(doc(db, "enquiries", id), {
+        if (action === "close"){
+          await db.collection("enquiries").doc(id).update({
             status: "Closed",
-            closedAt: serverTimestamp(),
-            updatedAt: serverTimestamp()
+            closedAt: firebase.firestore.FieldValue.serverTimestamp(),
+            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
           });
-
           setItemStatus("ok", "Enquiry closed.");
         }
-      } catch (err) {
-        const msg = (err && err.message) ? err.message : "Unknown error";
-        setItemStatus("bad", "Failed: " + msg);
+      } catch (err){
+        setItemStatus("bad", "Failed: " + (err?.message || "Unknown error"));
       }
     });
 
-    /******************************************************************
-     * 7) Firestore live subscription (newest-first)
-     ******************************************************************/
-    function startStaffListener() {
-      if (isConfigMissing || !db) {
-        staffStatus.textContent = "Firebase is not configured (missing firebaseConfig.projectId).";
+    function startStaffListener(){
+      if (!db){
+        staffStatus.textContent = "Firebase is not available. Check console and Firestore setup.";
         staffStatus.className = "statusLine bad";
-        listEl.innerHTML = "";
         return;
       }
 
       staffStatus.textContent = "Loading enquiries…";
       staffStatus.className = "statusLine muted";
 
-      const q = query(collection(db, "enquiries"), orderBy("createdAt", "desc"));
-      onSnapshot(q, (snap) => {
-        allEnquiries = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-        staffStatus.textContent = `Loaded ${allEnquiries.length} enquiry(ies).`;
-        staffStatus.className = "statusLine muted";
-        renderList();
-      }, (err) => {
-        staffStatus.textContent = "Failed to load enquiries: " + (err?.message || "Unknown error");
-        staffStatus.className = "statusLine bad";
-      });
+      db.collection("enquiries")
+        .orderBy("createdAt", "desc")
+        .onSnapshot((snap) => {
+          allEnquiries = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          staffStatus.textContent = `Loaded ${allEnquiries.length} enquiry(ies).`;
+          staffStatus.className = "statusLine muted";
+          renderList();
+        }, (err) => {
+          staffStatus.textContent = "Failed to load enquiries: " + (err?.message || "Unknown error");
+          staffStatus.className = "statusLine bad";
+        });
     }
 
-    // Start immediately (listener is harmless even if staff view is hidden)
     startStaffListener();
   </script>
 </body>
 </html>
-
